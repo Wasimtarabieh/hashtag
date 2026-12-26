@@ -129,15 +129,34 @@ $('.wave').innerHTML=Array.from({length:72},(_,i)=>'<i style="height:'+Math.roun
 const press=[[1,'التسويق الإلكتروني وآفاقه على قناة مساواة','نوفمبر ٢٠٢٢',0],[2,'محاضرة «إنستغرام ريلز» مع نساء يتحدثن بزنس','أكتوبر ٢٠٢٢',1],[4,'المؤتمر السنوي لدائرة تعميق المساواة بالهستدروت','يونيو ٢٠٢٢',2],[3,'قراءة في الحملات الرقمية لمناهضة العنف ضد النساء','يوليو ٢٠٢٢'],[5,'دورة رقمية عبر منصة إكساب','ديسمبر ٢٠٢١']];
 $('#press').innerHTML=press.map(([i,t,d,p])=>'<a href="'+articles[i]+'" target="_blank" rel="noopener"'+(p>=0?'><span style="background-position:'+spot(p,3)+'"></span>':' class="text">')+'<small>'+d+'</small><b>'+t+'</b></a>').join('');
 
-/* نموذج التواصل */
-const form=$('form');
+/* نموذج التواصل: فقاعات الخدمات، وبعدها واتساب مباشر أو ترك التفاصيل */
+const form=$('form'),ways=$('#ways'),lead=$('#lead'),leave=$('#leave'),direct=$('#direct'),other='إشي ثاني';
+const needs=()=>new FormData(form).getAll('need');
+const wa=lines=>form.action+'?text='+encodeURIComponent(lines.filter(Boolean).join('\n'));
+const bring=el=>el.scrollIntoView({block:'nearest',behavior:calm.matches?'auto':'smooth'});
+function pick(){
+ const all=needs(),known=all.filter(n=>n!==other),was=ways.hidden;
+ form.classList.toggle('picked',all.length>0);
+ ways.hidden=!all.length&&lead.hidden;
+ direct.href=wa(['مرحبًا هاشتاج، '+(known.length?'بدي أحكي معكم عن: '+known.join('، ')+(all.includes(other)?'، وإشي ثاني':''):'عندي استفسار')]);
+ if(was&&!ways.hidden)bring(ways);
+}
+leave.onclick=()=>{
+ lead.hidden=!lead.hidden;leave.setAttribute('aria-expanded',!lead.hidden);
+ if(!lead.hidden){form.elements.sender.focus({preventScroll:true});bring(lead)}else pick();
+};
+form.noValidate=true;
 form.onsubmit=e=>{
- e.preventDefault();const data=new FormData(form),name=data.get('sender').trim(),note=data.get('note').trim(),mail=data.get('email').trim();
- if(!name||!note){const f=form.elements[!name?'sender':'note'];f.setCustomValidity('يرجى تعبئة هذا الحقل');f.reportValidity();return}
+ e.preventDefault();
+ const f=form.elements,name=f.sender.value.trim(),tel=f.phone.value.trim(),note=f.note.value.trim();
+ const stop=(field,msg)=>{field.setCustomValidity(msg);field.reportValidity()};
+ if(!name)return stop(f.sender,'اكتب اسمك عشان نعرف مع مين منحكي');
+ if(tel&&!/^\+?[\d\s()-]{9,}$/.test(tel))return stop(f.phone,'تأكد من رقم التلفون');
  const a=document.createElement('a');a.target='_blank';a.rel='noopener noreferrer';
- a.href=form.action+'?text='+encodeURIComponent(['مرحبًا هاشتاج، أنا '+name,mail?'بريدي الإلكتروني '+mail:'',note].filter(Boolean).join('\n'));
+ a.href=wa(['مرحبًا هاشتاج، هاي تفاصيلي:','الاسم: '+name,needs().length&&'بحتاج: '+needs().join('، '),tel&&'تلفون: '+tel,note&&'تفاصيل: '+note]);
  document.body.append(a);a.click();a.remove();
 };
-form.oninput=e=>e.target.setCustomValidity('');
+form.oninput=e=>{e.target.setCustomValidity('');if(e.target.name==='need')pick()};
+pick();
 updateNav();
 }

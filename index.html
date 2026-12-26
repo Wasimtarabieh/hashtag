@@ -121,11 +121,24 @@
 <a href="mailto:info@hash-tag.info" dir="ltr">info@hash-tag.info</a></div>
 <p>عرابة، الشارع الرئيسي</p></div>
 <form action="https://wa.me/972523987049">
-<label for="f-name">الاسم</label><input id="f-name" autocomplete="name" name="sender" required maxlength="100">
-<label for="f-mail">البريد الإلكتروني <small>(اختياري)</small></label><input id="f-mail" dir="ltr" type="email" autocomplete="email" name="email" maxlength="180">
-<label for="f-note">رسالتك</label><textarea id="f-note" name="note" rows="4" required maxlength="1000"></textarea>
-<button class="btn dark" type="submit"><svg><use href="#wa"/></svg> متابعة عبر واتساب</button>
-<small>بتقدر تراجع الرسالة في واتساب قبل الإرسال.</small></form></div></section>
+<fieldset><legend>شو بتحتاج؟</legend><p>اكبس على اللي بدك إياه، بتقدر تختار أكثر من فقاعة.</p>
+<div class="bubbles">
+<label><input type="checkbox" name="need" value="إدارة محتوى"><span>إدارة محتوى</span></label>
+<label><input type="checkbox" name="need" value="حملات ممولة"><span>حملات ممولة</span></label>
+<label><input type="checkbox" name="need" value="تصميم هوية"><span>تصميم هوية</span></label>
+<label><input type="checkbox" name="need" value="موقع أو متجر إلكتروني"><span>موقع أو متجر إلكتروني</span></label>
+<label><input type="checkbox" name="need" value="استشارة تسويقية وتنظيمية"><span>استشارة تسويقية وتنظيمية</span></label>
+<label><input type="checkbox" name="need" value="إشي ثاني"><span>إشي ثاني</span></label>
+</div></fieldset>
+<div id="ways" role="group" aria-label="كيف بتحب نتواصل؟" hidden>
+<a class="btn dark" id="direct" href="https://wa.me/972523987049" target="_blank" rel="noopener noreferrer"><svg><use href="#wa"/></svg> احكي معنا واتساب</a>
+<button class="btn line" id="leave" type="button" aria-expanded="false" aria-controls="lead">اترك تفاصيلك</button></div>
+<div id="lead" hidden>
+<label for="f-name">الاسم</label><input id="f-name" autocomplete="name" name="sender" required maxlength="100" placeholder="مثلًا: سارة">
+<label for="f-tel">رقم التلفون <small>(اختياري)</small></label><input id="f-tel" dir="ltr" type="tel" autocomplete="tel" name="phone" maxlength="20" placeholder="050-0000000">
+<label for="f-note">احكيلنا أكثر <small>(اختياري)</small></label><textarea id="f-note" name="note" rows="3" maxlength="1000" placeholder="مثلًا: بدي صفحة إنستغرام لمحل حلويات"></textarea>
+<button class="btn dark" type="submit"><svg><use href="#wa"/></svg> ابعت التفاصيل عبر واتساب</button>
+<small>بيفتح واتساب والرسالة جاهزة، بس اكبس إرسال.</small></div></form></div></section>
 </main>
 <footer><div class="wrap bar"><a href="#top"><img alt="هاشتاج" src="img/logo.webp" width="72" height="72"></a><span>جميع الحقوق محفوظة لهاشتاج © 2026</span><a href="#top">العودة للأعلى</a></div></footer>
 
